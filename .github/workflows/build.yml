@@ -1,0 +1,21 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and run estimate tests
+        shell: powershell
+        run: .\build.ps1 -Test
+      - name: Upload executable
+        uses: actions/upload-artifact@v7
+        with:
+          name: ChargeMonitor-Windows
+          path: bin/ChargeMonitor.exe
+          if-no-files-found: error
